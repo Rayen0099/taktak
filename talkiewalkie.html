@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Talkie Walkie - Croissant Rouge Tunisien</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', Arial, sans-serif;
+      background: linear-gradient(135deg, #fff0f0, #ffe5e5);
+      color: #c60000;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      background: #c60000;
+      color: white;
+      padding: 15px 20px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 8px rgba(198,0,0,0.6);
+      flex-shrink: 0;
+    }
+
+    header .logo {
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 0 10px #fff0f0;
+    }
+
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 15px;
+      flex-grow: 1;
+      text-shadow: 1px 1px 3px #900000aa;
+    }
+
+    header nav a {
+      background: white;
+      color: #c60000;
+      border: none;
+      padding: 8px 14px;
+      margin-left: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 3px 6px rgba(198,0,0,0.4);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    header nav a:hover {
+      background: #900000;
+      color: white;
+    }
+
+    footer {
+      background: #c60000;
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      box-shadow: 0 -4px 8px rgba(198,0,0,0.6);
+      font-weight: 600;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .password-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #fff0f0, #ffe5e5);
+      flex-grow: 1;
+    }
+
+    .password-box {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(198, 0, 0, 0.25);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .logo-large {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      border: 2px solid #c60000;
+      box-shadow: 0 0 10px rgba(198, 0, 0, 0.5);
+    }
+
+    .password-box h2 {
+      color: #c60000;
+      margin-bottom: 10px;
+    }
+
+    .password-box p {
+      color: #900000;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .password-box input, .password-box button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .password-box input {
+      border: 2px solid #c60000;
+      outline: none;
+    }
+
+    .password-box button {
+      background-color: #c60000;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .password-box button:hover {
+      background-color: #900000;
+    }
+
+    .error-message {
+      color: red;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    main {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-grow: 1;
+      padding: 20px;
+    }
+
+    #radioContainer {
+      position: relative;
+      display: inline-block;
+      user-select: none;
+    }
+
+    #radioImage {
+      width: 180px;
+      height: auto;
+      cursor: pointer;
+      transition: transform 0.2s;
+      filter: drop-shadow(0 0 4px #c60000);
+    }
+
+    #radioImage:hover {
+      transform: scale(1.05);
+    }
+
+    #radioStatus {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 14px;
+      background-color: red;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      z-index: 2;
+      user-select: none;
+    }
+
+    #radioStatus.on {
+      background-color: green;
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #900000;
+      min-height: 24px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="password-container" id="passwordSection">
+    <div class="password-box">
+      <img src="crt.png" alt="Logo" class="logo-large" />
+      <h2>🔐 Accès Sécurisé</h2>
+      <p>Cette page est réservée aux bénévoles du <strong>Croissant Rouge Tunisien - Menzel Jemil</strong></p>
+      <input type="password" id="passwordInput" placeholder="Entrez le mot de passe..." />
+      <button onclick="checkPassword()">🔓 Accéder</button>
+      <div class="error-message" id="passwordError"></div>
+    </div>
+  </div>
+
+  <header id="talkieHeader">
+    <img src="crt.png" alt="Logo Croissant Rouge" class="logo" />
+    <h1>Talkie Walkie - CRT Menzel Jemil</h1>
+    <nav>
+      <a href="recherche.html">🔍 Recherche</a>
+      <a href="index.html">🏠 Accueil</a>
+    </nav>
+  </header>
+
+  <main id="talkieMain">
+    <div id="radioContainer" title="Appuyez et maintenez pour parler">
+      <div id="radioStatus">🔴 Radio OFF</div>
+      <img src="radio/gfx/radio.png" alt="Talkie Walkie" id="radioImage" />
+    </div>
+    <div id="status">Cliquez sur le talkie walkie pour activer la communication.</div>
+  </main>
+
+  <footer>
+    &copy; 2025 Croissant Rouge Tunisien - Menzel Jemil. Tous droits réservés.
+  </footer>
+
+  <script>
+  // === CONFIGURATION ===
+  const PASSWORD = "rayen001";
+  const SIGNALING_SERVER_URL = "wss://radio-production-1aa3.up.railway.app";
+
+  // === عناصر DOM ===
+  const passwordSection = document.getElementById("passwordSection");
+  const talkieHeader = document.getElementById("talkieHeader");
+  const talkieMain = document.getElementById("talkieMain");
+  const passwordInput = document.getElementById("passwordInput");
+  const passwordError = document.getElementById("passwordError");
+  const radioImage = document.getElementById("radioImage");
+  const radioStatus = document.getElementById("radioStatus");
+  const statusDiv = document.getElementById("status");
+
+  // === حالة الاتصال ===
+  let localStream = null;
+  let peerConnection = null;
+  let ws = null;
+  let isActive = false;
+  let isCaller = false;
+  const config = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+
+  // --- التحقق من كلمة السر ---
+  function checkPassword() {
+    if (passwordInput.value === PASSWORD) {
+      passwordSection.style.display = "none";
+      talkieHeader.style.display = "flex";
+      talkieMain.style.display = "flex";
+      passwordError.textContent = "";
+    } else {
+      passwordError.textContent = "❌ كلمة السر خاطئة";
+    }
+  }
+
+  // --- بدء اتصال WebRTC ---
+  async function startWebRTC() {
+    try {
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      createWebSocket();
+      statusDiv.textContent = "🔌 اتصال بالخادم...";
+    } catch (e) {
+      statusDiv.textContent = "❌ لم يتمكن من الوصول إلى الميكروفون: " + e.message;
+      deactivateRadio();
+    }
+  }
+
+  // --- إنشاء WebSocket مع الخادم ---
+  function createWebSocket() {
+    ws = new WebSocket(SIGNALING_SERVER_URL);
+
+    ws.onopen = () => {
+      statusDiv.textContent = "✅ متصل بخادم الإشارة";
+      if (isCaller) {
+        createPeerConnection();
+        peerConnection.addStream(localStream);
+        peerConnection.createOffer()
+          .then(offer => peerConnection.setLocalDescription(offer))
+          .then(() => {
+            ws.send(JSON.stringify({ type: "offer", sdp: peerConnection.localDescription }));
+          });
+      }
+    };
+
+    ws.onmessage = async (msg) => {
+      const data = JSON.parse(msg.data);
+      if (!peerConnection) createPeerConnection();
+
+      if (data.type === "offer") {
+        await peerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
+        peerConnection.addStream(localStream);
+        const answer = await peerConnection.createAnswer();
+        await peerConnection.setLocalDescription(answer);
+        ws.send(JSON.stringify({ type: "answer", sdp: peerConnection.localDescription }));
+      } else if (data.type === "answer") {
+        await peerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
+      } else if (data.type === "candidate") {
+        if (data.candidate) {
+          try {
+            await peerConnection.addIceCandidate(new RTCIceCandidate(data.candidate));
+          } catch (e) {
+            console.error("خطأ في إضافة ICE candidate:", e);
+          }
+        }
+      }
+    };
+
+    ws.onerror = (err) => {
+      statusDiv.textContent = "❌ خطأ في WebSocket: " + err.message;
+      deactivateRadio();
+    };
+
+    ws.onclose = () => {
+      statusDiv.textContent = "⚠️ اتصال خادم الإشارة مغلق";
+      deactivateRadio();
+    };
+  }
+
+  // --- إنشاء اتصال WebRTC ---
+  function createPeerConnection() {
+    peerConnection = new RTCPeerConnection(config);
+
+    peerConnection.onicecandidate = (event) => {
+      if (event.candidate) {
+        ws.send(JSON.stringify({ type: "candidate", candidate: event.candidate }));
+      }
+    };
+
+    peerConnection.onaddstream = (event) => {
+      const remoteAudio = new Audio();
+      remoteAudio.srcObject = event.stream;
+      remoteAudio.play().catch(e => console.log("خطأ تشغيل الصوت:", e));
+      statusDiv.textContent = "🔊 متصل مع متطوع آخر";
+    };
+
+    peerConnection.onconnectionstatechange = () => {
+      if (peerConnection.connectionState === "disconnected" || peerConnection.connectionState === "failed") {
+        statusDiv.textContent = "🔴 فقد الاتصال";
+        deactivateRadio();
+      }
+    };
+  }
+
+  // --- إيقاف الاتصال ---
+  function cleanup() {
+    if (peerConnection) {
+      peerConnection.close();
+      peerConnection = null;
+    }
+    if (ws) {
+      ws.close();
+      ws = null;
+    }
+    if (localStream) {
+      localStream.getTracks().forEach(track => track.stop());
+      localStream = null;
+    }
+  }
+
+  // --- إلغاء تفعيل الراديو ---
+  function deactivateRadio() {
+    cleanup();
+    isActive = false;
+    radioStatus.textContent = "🔴 Radio OFF";
+    radioStatus.classList.remove("on");
+    statusDiv.textContent = "اضغط على الراديو للاتصال.";
+  }
+
+  // --- التعامل مع الضغط على صورة الراديو ---
+  radioImage.addEventListener("mousedown", async () => {
+    if (!isActive) {
+      isCaller = true;
+      await startWebRTC();
+      isActive = true;
+      radioStatus.textContent = "🟢 Radio ON - Parlez...";
+      radioStatus.classList.add("on");
+    }
+    if (localStream) {
+      localStream.getAudioTracks()[0].enabled = true;
+    }
+  });
+
+  radioImage.addEventListener("mouseup", () => {
+    if (localStream) {
+      localStream.getAudioTracks()[0].enabled = false;
+    }
+    statusDiv.textContent = "🛑 En pause, relâchez le bouton pour parler.";
+  });
+
+  // إيقاف الصوت عند ترك الماوس أو الخروج من الصورة
+  radioImage.addEventListener("mouseleave", () => {
+    if (localStream) {
+      localStream.getAudioTracks()[0].enabled = false;
+    }
+    statusDiv.textContent = "🛑 En pause, relâchez le bouton pour parler.";
+  });
+
+  // --- منع الصوت الصادر من الميكروفون مفعّل فقط أثناء الضغط على الراديو ---
+  // عند بدء البث، نوقف الصوت مؤقتاً
+  // وهذا ضروري لأن getUserMedia يشغّل الصوت مباشرة
+
+  // --- منع إرسال الصوت قبل الضغط ---
+  // عند بدء الاتصال نوقف الصوت، ونشغله فقط أثناء الضغط
+
+  // --- تحقق عند تشغيل الميكروفون لأول مرة ---
+  passwordInput.addEventListener("keyup", (e) => {
+    if (e.key === "Enter") checkPassword();
+  });
+  </script>
+
+</body>
+</html>
